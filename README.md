@@ -1,15 +1,3 @@
----
-title: 番茄葉片病害辨識系統
-emoji: 🍅
-colorFrom: green
-colorTo: yellow
-sdk: gradio
-sdk_version: 6.33.0
-python_version: "3.12"
-app_file: app.py
-pinned: false
----
-
 # 基於深度學習之番茄葉片病害辨識系統
 
 國立屏東科技大學資訊管理系　人工智慧期末專題（第 6 組）
@@ -33,9 +21,11 @@ PlantDoc 田間照片（372 張）外部測試：最終模型 macro-F1 由 0.964
 | 檔案 | 內容 |
 |---|---|
 | `AI_final_tomato.ipynb` | 完整實驗程式（資料下載、前處理、E1–E4 實驗、錯誤分析、Grad-CAM），含執行結果 |
-| `app.py` | Gradio 網頁系統（Hugging Face Spaces 執行此檔） |
+| `streamlit_app.py` | 網頁系統（部署於 Streamlit Community Cloud） |
+| `app.py` | Gradio 版網頁系統（本機或 Colab 執行用） |
 | `model.keras` | 最終模型（MobileNetV2，不使用資料增強，seed 43） |
-| `requirements.txt` | 網頁系統所需套件 |
+| `requirements.txt` | 網頁系統所需套件（Streamlit 版） |
+| `requirements-gradio.txt` | Gradio 版所需套件 |
 | `requirements-notebook.txt` | 實驗筆記本所需套件 |
 | `figures/` | 混淆矩陣、Grad-CAM、田間測試、系統畫面 |
 
@@ -46,11 +36,13 @@ PlantDoc 田間照片（372 張）外部測試：最終模型 macro-F1 由 0.964
 - PlantVillage：https://github.com/spMohanty/PlantVillage-Dataset （只下載番茄 4 類）
 - PlantDoc：https://github.com/pratikkayal/PlantDoc-Dataset
 
+**線上系統：** 【部署後填入 Streamlit 網址】
+
 **本機執行系統：**
 
 ```bash
 pip install -r requirements.txt
-python app.py
+streamlit run streamlit_app.py
 ```
 
 ## 重現性
